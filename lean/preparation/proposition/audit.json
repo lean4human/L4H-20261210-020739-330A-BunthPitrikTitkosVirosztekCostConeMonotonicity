@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality of exponents is admitted. Zero and negative exponents are excluded by positivity. Real parameters account for finiteness, and the zero Hilbert space is included.",
+      "clause": "hilbert-space-and-finite-exponents",
+      "conclusion": "The exponents enter both cones on the same H. The subset statement holds for each admissible choice of p and q and each space with the displayed structure.",
+      "definitions": "The three Lean instances describe a complete complex inner-product space. Using ℝ for the exponents represents the finite part of the extended parameter range in the article.",
+      "dependencies": "Mathlib provides the normed and inner-product structures, completeness, and ordered real exponent type. The statement imposes no further structure on H.",
+      "hypotheses": "The hypotheses 0 < p and p ≤ q match the displayed bound on finite orders. They also imply 0 < q by transitivity of the real order.",
+      "nonvacuity": "The complex line and the complex two-dimensional Hilbert space each meet the structural requirements. There are both equal and unequal admissible exponent pairs.",
+      "quantifiers": "The outer binder ranges over H, its complex Hilbert structure, and two real parameters p and q. There is no fixed dimension in this universal statement.",
+      "scope_and_credit": "Conjecture 9 is stated for separable Hilbert spaces by the four paper authors. The frozen manuscript expressly extends the finite-order statement to arbitrary complex Hilbert spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Scalar operators and operators with repeated eigenvalues are allowed. The finite-spectrum requirement is on distinct spectral values, independent of eigenspace multiplicity.",
+      "clause": "finite-spectrum-self-adjoint-observables",
+      "conclusion": "The predicate selects exactly the generators of the stated finite-order cones. An individual qualifying observable can be used as a singleton witness.",
+      "definitions": "A continuous complex-linear endomorphism supplies the bounded operator type. IsSelfAdjoint and finiteness of the real spectrum are the two conjuncts of IsFiniteObservable.",
+      "dependencies": "This correspondence uses Mathlib’s bounded continuous linear maps, adjoint and real spectrum, together with boundedness of finite-spectrum self-adjoint operators.",
+      "hypotheses": "Equation (21) specifies self-adjointness and finiteness of the set. Equation (27) additionally requires each observable to have finite spectrum, which makes it bounded by the spectral theorem.",
+      "nonvacuity": "The identity and the two-dimensional diagonal observable with diagonal entries 0 and 1 both satisfy the predicate, including the required self-adjointness.",
+      "quantifiers": "The manuscript allows any finite family of observables of the specified kind. The Lean predicate is applied to each member of the list by costCone.",
+      "scope_and_credit": "The observable class comes from Bunth, Pitrik, Titkos, and Virosztek, Eqs. (21) and (27). The target uses the finite-spectrum restriction from their Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If A has one spectral value in a nonzero space, the projection there is the identity. Degeneracy changes its range and leaves the indexing by spectral values intact.",
+      "clause": "spectral-projections",
+      "conclusion": "The factors in each cost tensor are the spectral projections at x and y. Transposition in the second bounded-operator factor gives the manuscript’s P_y transpose.",
+      "definitions": "The characteristic function of the singleton x is continuous on the finite real spectrum. Continuous functional calculus sends it to the orthogonal projection onto that spectral subspace.",
+      "dependencies": "The fragment uses Mathlib’s real continuous functional calculus on bounded self-adjoint operators. The original operator interpretation applies the second-factor transpose from p. 3.",
+      "hypotheses": "The use of specProj in costs has self-adjointness and finite spectrum from IsFiniteObservable. The sum runs only through values belonging to the real spectrum.",
+      "nonvacuity": "For the diagonal operator with entries 0 and 1 on two complex coordinates, the two spectral projections are the coordinate projections.",
+      "quantifiers": "For each permitted A and each real spectral value x used in the sum, specProj assigns the corresponding spectral projection of A.",
+      "scope_and_credit": "The manuscript’s notation P_x specializes the spectral resolution in the paper’s Eq. (22) to the finite-spectrum operators of Eq. (27).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The x = y coefficients vanish for a positive real order, including the single-spectrum case. The infinite-spectrum branch is inaccessible to an eligible cost generator.",
+      "clause": "spectral-cost-summand",
+      "conclusion": "Under the faithful operator representation with second-factor transpose, the finite spectral sum equals the absolute power in Eq. (22). Both formulas assign the coefficient |x − y| to the power p on the joint spectral block.",
+      "definitions": "costElem assigns the real coefficient |x − y| raised to the chosen order to the algebraic tensor of the two spectral projections. The manuscript writes r where the definition uses p.",
+      "dependencies": "Mathlib supplies finite sums, real powers and the scalar action on tensors. The joint spectral blocks under the representation use the spectral theorem and the transpose defined in the paper.",
+      "hypotheses": "Membership in the cone supplies finite real spectrum, so the finite branch is selected for every term of a witness. Self-adjointness gives the orthogonal spectral resolution.",
+      "nonvacuity": "A diagonal observable with exactly two eigenvalues 0 and 1 has nonzero terms in both off-diagonal spectral pairs, each with coefficient 1 at every positive order.",
+      "quantifiers": "For a single eligible A and positive finite order, the double sum visits every ordered pair of points of the real spectrum, including the diagonal.",
+      "scope_and_credit": "The exact operator cost is the paper’s Eq. (22), with finite spectral sums under Eq. (27). The algebraic tensor realizes this cost using the manuscript’s stated interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list gives zero. All costs on the zero Hilbert space are zero. Repetition in a list can be treated by scalar shifts on a nonzero space.",
+      "clause": "finite-sums-and-cost-cone",
+      "conclusion": "The image of the Lean costCone under the tensor and transpose representation equals the manuscript’s finite-set cost cone. The equality is exact for each resulting cost.",
+      "definitions": "The frozen definition adds the list of costElem values. Equation (22) gives the finite sum over the family, and Eq. (27) takes the set of all resulting costs.",
+      "dependencies": "The correspondence uses finite-list sums and spectral invariance of the differences under shifting A by a real multiple of the identity. The second-factor transpose is applied linearly.",
+      "hypotheses": "Any finite set can be listed. On a nonzero space, finitely many real scalar shifts suffice to make any list entries pairwise distinct while leaving each cost fixed.",
+      "nonvacuity": "A singleton list for the two-dimensional observable with eigenvalues 0 and 1 witnesses a nonzero cost in the cone at any positive finite order.",
+      "quantifiers": "Membership of C means existence of a finite list L such that every member satisfies IsFiniteObservable and the sum of their order-p costs equals C.",
+      "scope_and_credit": "The finite-set definition belongs to the paper’s authors, in Eqs. (21), (22), and (27). The frozen assumptions disclose the finite-list representation used in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = q the subset is reflexive. The article gives the finite-to-infinite endpoint separately in Proposition 15, and the all-infinite equality is reflexive.",
+      "clause": "forward-exact-inclusion",
+      "conclusion": "The source subscript p is the left side of ⊆ and the source p′ is q on the right side. Both sets use the same H, and the statement preserves each cost exactly.",
+      "definitions": "The same costCone construction is evaluated at two exponents. Its membership predicate asks for an exact finite representation of the given algebraic tensor.",
+      "dependencies": "The subset expression unfolds using the frozen finite-sum membership predicate. Faithfulness of the operator representation identifies algebraic tensor equality with equality of the corresponding operators.",
+      "hypotheses": "The inequalities are 0 < p and p ≤ q. There are no additional state, coupling, dimension, or spectral decomposition hypotheses on the conclusion.",
+      "nonvacuity": "Taking p = 1 and q = 2 on a two-dimensional complex Hilbert space yields populated cones with nonzero members, so strict-order instances are genuine.",
+      "quantifiers": "For every H and admissible real pair p and q, subset means that each C in the p-cone must also belong to the q-cone.",
+      "scope_and_credit": "The forward finite-order assertion is the remaining inclusion in Conjecture 9, Eq. (48). The manuscript’s broader space domain is covered by the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "955efee0f865916d90d775a122934965b33cb26976ff7005bd816a88fa78a22e",
+  "repository": "lean4human/L4H-20261210-020739-330A-BunthPitrikTitkosVirosztekCostConeMonotonicity",
+  "reviewer_operation": "site-review-s-qoNqOdSdG7AmyBtxM108MnNTSbqZ396EbI7rytKuY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s complete positive finite-order claim is accounted for by the six anchored obligations. They cover the quantified space and exponents, the observable predicate, spectral projections, the individual spectral cost, the finite-family cone, and the forward inclusion. The first three manuscript sections agree with the accepted English text, and the Chinese publication text carries the same hypotheses and conclusion. Equations (21), (22), (27), and (48) supply the source definitions and inclusion. The manuscript explicitly extends separable complex Hilbert spaces to all complex Hilbert spaces, and the independently proved infinite-order endpoint in Proposition 15 lies outside the frozen finite-order claim.",
+  "source_digest": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f",
+  "target_id": "proposition"
+}
