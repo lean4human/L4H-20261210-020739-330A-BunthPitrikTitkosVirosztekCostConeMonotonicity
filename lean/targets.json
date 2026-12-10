@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020739-330A-BunthPitrikTitkosVirosztekCostConeMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\mathcal H\\) be a complex Hilbert space and \\(\\mathcal H^*\\) its Hilbert space dual. For a finite set \\(\\mathcal A\\) of self-adjoint observables on \\(\\mathcal H\\) with finite spectrum and for a finite real exponent \\(r>0\\), set\n$$\nC_{\\mathcal A,r}=\\sum_{A\\in\\mathcal A}\\bigl|A\\otimes I^{\\mathsf T}-I\\otimes A^{\\mathsf T}\\bigr|^r,\n\\qquad\n\\mathbf C_r(\\mathcal H)=\\{C_{\\mathcal A,r}:\\mathcal A\\text{ is such a finite set}\\}.\n$$\nHere \\(\\mathsf T\\) denotes the transpose acting on \\(\\mathcal H^*\\), and the absolute value and power are taken by spectral functional calculus. In particular, if \\(P_x\\) is the spectral projection of \\(A\\) at \\(x\\in\\sigma(A)\\), the summand for \\(A\\) is \\(\\sum_{x,y\\in\\sigma(A)} |x-y|^r P_x\\otimes P_y^{\\mathsf T}\\).\n\nProve that for every \\(\\mathcal H\\) and all finite real exponents \\(0<p\\le q\\),\n$$\n\\mathbf C_p(\\mathcal H)\\subseteq \\mathbf C_q(\\mathcal H).\n$$",
+          "title": "Finite-order monotonicity of quantum transport cost cones (Bunth–Pitrik–Titkos–Virosztek Conjecture 9)",
+          "value": "Every finite-spectrum cost at exponent \\(p\\) can be represented exactly as a finite sum of costs at any finite exponent \\(q\\ge p\\)."
+        },
+        "zh": {
+          "statement": "设 \\(\\mathcal H\\) 为复希尔伯特空间，\\(\\mathcal H^*\\) 为其对偶希尔伯特空间。对 \\(\\mathcal H\\) 上任意由有限谱自伴可观测量组成的有限集 \\(\\mathcal A\\) 和任意有限实指数 \\(r>0\\)，定义\n$$\nC_{\\mathcal A,r}=\\sum_{A\\in\\mathcal A}\\bigl|A\\otimes I^{\\mathsf T}-I\\otimes A^{\\mathsf T}\\bigr|^r,\n\\qquad\n\\mathbf C_r(\\mathcal H)=\\{C_{\\mathcal A,r}:\\mathcal A\\text{ 为上述有限集}\\}.\n$$\n其中 \\(\\mathsf T\\) 表示作用在 \\(\\mathcal H^*\\) 上的转置，绝对值和幂由谱函数演算定义。若 \\(P_x\\) 是 \\(A\\) 在谱值 \\(x\\in\\sigma(A)\\) 处的谱投影，则 \\(A\\) 对应的求和项为 \\(\\sum_{x,y\\in\\sigma(A)} |x-y|^r P_x\\otimes P_y^{\\mathsf T}\\)。\n\n证明对任意 \\(\\mathcal H\\) 和所有有限实指数 \\(0<p\\le q\\)，均有\n$$\n\\mathbf C_p(\\mathcal H)\\subseteq \\mathbf C_q(\\mathcal H).\n$$",
+          "title": "量子运输代价锥的有限阶单调性（Bunth–Pitrik–Titkos–Virosztek 猜想 9）",
+          "value": "任意有限谱的 \\(p\\) 阶代价均可精确表示为有限个 \\(q\\) 阶代价之和，其中 \\(q\\) 可取任意不小于 \\(p\\) 的有限实数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gergely Bunth",
+          "József Pitrik",
+          "Tamás Titkos",
+          "Dániel Virosztek"
+        ],
+        "locator": "§4, p. 13, Conjecture 9, Eq. (48), finite-order case \\(0<p\\le p^\\prime<\\infty\\).",
+        "path": "README.md",
+        "prior_credit": "Bunth, Pitrik, Titkos, and Virosztek pose Conjecture 9 and prove the infinite-order endpoint in Proposition 15. The fixed TrureTuring declaration proves the finite-order inclusion in the algebraic tensor encoding for arbitrary complex Hilbert spaces.",
+        "revision": "f2fc44efb35fa9ba3366cd638ee4904b26bade44",
+        "sha256": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f"
+      },
+      "state": "preparing",
+      "target_digest": "dbe4ca4244cd4b93bb65e57d15739aeee75b642f78ed8cec2d375379001d02e6"
+    }
+  }
 }
