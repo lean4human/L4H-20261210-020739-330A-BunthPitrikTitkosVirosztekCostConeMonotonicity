@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every \\(\\mathcal H\\) and all finite real exponents \\(0<p\\le q\\),",
+      "id": "hilbert-space-and-finite-exponents",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (p q : ℝ), 0 < p → p ≤ q → BunthCostCone.costCone (H := H) p ⊆ BunthCostCone.costCone q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\mathcal H\\) be a complex Hilbert space and \\(\\mathcal H^*\\) its Hilbert space dual. For a finite set \\(\\mathcal A\\) of self-adjoint observables on \\(\\mathcal H\\) with finite spectrum and for a finite real exponent \\(r>0\\), set",
+      "id": "finite-spectrum-self-adjoint-observables",
+      "lean_fragment": "def BunthCostCone.IsFiniteObservable {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (A : H →L[ℂ] H) : Prop :=\n  IsSelfAdjoint A ∧ (spectrum ℝ A).Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here \\(\\mathsf T\\) denotes the transpose acting on \\(\\mathcal H^*\\), and the absolute value and power are taken by spectral functional calculus. In particular, if \\(P_x\\) is the spectral projection of \\(A\\) at \\(x\\in\\sigma(A)\\), the summand for \\(A\\) is \\(\\sum_{x,y\\in\\sigma(A)} |x-y|^r P_x\\otimes P_y^{\\mathsf T}\\).",
+      "id": "spectral-projections",
+      "lean_fragment": "noncomputable def BunthCostCone.specProj {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (A : H →L[ℂ] H) (x : ℝ) : H →L[ℂ] H :=\n  cfc (fun t : ℝ => if t = x then (1 : ℝ) else 0) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here \\(\\mathsf T\\) denotes the transpose acting on \\(\\mathcal H^*\\), and the absolute value and power are taken by spectral functional calculus. In particular, if \\(P_x\\) is the spectral projection of \\(A\\) at \\(x\\in\\sigma(A)\\), the summand for \\(A\\) is \\(\\sum_{x,y\\in\\sigma(A)} |x-y|^r P_x\\otimes P_y^{\\mathsf T}\\).",
+      "id": "spectral-cost-summand",
+      "lean_fragment": "noncomputable def BunthCostCone.costElem {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (p : ℝ) (A : H →L[ℂ] H) :\n    (H →L[ℂ] H) ⊗[ℂ] (H →L[ℂ] H) :=\n  if h : (spectrum ℝ A).Finite then\n    ∑ x ∈ h.toFinset, ∑ y ∈ h.toFinset,\n      |x - y| ^ p • (BunthCostCone.specProj A x ⊗ₜ[ℂ] BunthCostCone.specProj A y)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_{\\mathcal A,r}=\\sum_{A\\in\\mathcal A}\\bigl|A\\otimes I^{\\mathsf T}-I\\otimes A^{\\mathsf T}\\bigr|^r,\n\\qquad\n\\mathbf C_r(\\mathcal H)=\\{C_{\\mathcal A,r}:\\mathcal A\\text{ is such a finite set}\\}.\n$$",
+      "id": "finite-sums-and-cost-cone",
+      "lean_fragment": "noncomputable def BunthCostCone.costCone {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (p : ℝ) : Set ((H →L[ℂ] H) ⊗[ℂ] (H →L[ℂ] H)) :=\n  {C | ∃ L : List (H →L[ℂ] H), (∀ A ∈ L, BunthCostCone.IsFiniteObservable A) ∧\n    C = (L.map (BunthCostCone.costElem p)).sum}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every \\(\\mathcal H\\) and all finite real exponents \\(0<p\\le q\\),\n$$\n\\mathbf C_p(\\mathcal H)\\subseteq \\mathbf C_q(\\mathcal H).\n$$",
+      "id": "forward-exact-inclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (p q : ℝ), 0 < p → p ≤ q → BunthCostCone.costCone (H := H) p ⊆ BunthCostCone.costCone q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2fc44efb35fa9ba3366cd638ee4904b26bade44",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes finite-order inclusion using algebraic tensors of bounded operators. It extends the paper’s separable-space statement to all complex Hilbert spaces and keeps the same cost and inclusion direction through the second-factor transpose and Hilbert tensor representation.",
+      "credit": "Gergely Bunth, József Pitrik, Tamás Titkos, and Dániel Virosztek pose Conjecture 9 in arXiv:2501.08066v3 and prove the infinite-order endpoint in Proposition 15. TrureTuring’s fixed result at commit 127a4c4469f9961df7d842b65d95551a569210a7 supplies the finite-order proof in the algebraic tensor encoding.",
+      "motivation": "The paper asks how increasing a positive real exponent changes the collection of exact costs constructed from finite-spectrum observables. Proposition 15 settles the endpoint at infinity, leaving the finite-order comparison as the problem considered here.",
+      "statement": "Let \\(\\mathcal H\\) be a complex Hilbert space and \\(\\mathcal H^*\\) its Hilbert space dual. For a finite set \\(\\mathcal A\\) of self-adjoint observables on \\(\\mathcal H\\) with finite spectrum and for a finite real exponent \\(r>0\\), set\n$$\nC_{\\mathcal A,r}=\\sum_{A\\in\\mathcal A}\\bigl|A\\otimes I^{\\mathsf T}-I\\otimes A^{\\mathsf T}\\bigr|^r,\n\\qquad\n\\mathbf C_r(\\mathcal H)=\\{C_{\\mathcal A,r}:\\mathcal A\\text{ is such a finite set}\\}.\n$$\nHere \\(\\mathsf T\\) denotes the transpose acting on \\(\\mathcal H^*\\), and the absolute value and power are taken by spectral functional calculus. In particular, if \\(P_x\\) is the spectral projection of \\(A\\) at \\(x\\in\\sigma(A)\\), the summand for \\(A\\) is \\(\\sum_{x,y\\in\\sigma(A)} |x-y|^r P_x\\otimes P_y^{\\mathsf T}\\).\n\nProve that for every \\(\\mathcal H\\) and all finite real exponents \\(0<p\\le q\\),\n$$\n\\mathbf C_p(\\mathcal H)\\subseteq \\mathbf C_q(\\mathcal H).\n$$",
+      "title": "Finite-order monotonicity of quantum transport cost cones (Bunth–Pitrik–Titkos–Virosztek Conjecture 9)"
+    },
+    "zh": {
+      "contribution": "Lean 用有界算子空间的代数张量积表达有限阶代价，把论文的可分空间陈述推广到所有复希尔伯特空间。对第二因子施加转置并表示为希尔伯特张量积上的算子，即得到与论文对应的代价和包含方向。",
+      "credit": "Gergely Bunth、József Pitrik、Tamás Titkos 与 Dániel Virosztek 在 arXiv:2501.08066v3 提出猜想 9，并在命题 15 证明无穷阶端点。TrureTuring 固定提交 127a4c4469f9961df7d842b65d95551a569210a7 中的 result 给出有限阶代数张量目标的证明。",
+      "motivation": "论文研究提高正实指数时，有限谱可观测量生成的精确代价集合如何变化。命题 15 已处理无穷阶端点，本题核对有限阶之间的包含关系。",
+      "statement": "设 \\(\\mathcal H\\) 为复希尔伯特空间，\\(\\mathcal H^*\\) 为其对偶希尔伯特空间。对 \\(\\mathcal H\\) 上任意由有限谱自伴可观测量组成的有限集 \\(\\mathcal A\\) 和任意有限实指数 \\(r>0\\)，定义\n$$\nC_{\\mathcal A,r}=\\sum_{A\\in\\mathcal A}\\bigl|A\\otimes I^{\\mathsf T}-I\\otimes A^{\\mathsf T}\\bigr|^r,\n\\qquad\n\\mathbf C_r(\\mathcal H)=\\{C_{\\mathcal A,r}:\\mathcal A\\text{ 为上述有限集}\\}.\n$$\n其中 \\(\\mathsf T\\) 表示作用在 \\(\\mathcal H^*\\) 上的转置，绝对值和幂由谱函数演算定义。若 \\(P_x\\) 是 \\(A\\) 在谱值 \\(x\\in\\sigma(A)\\) 处的谱投影，则 \\(A\\) 对应的求和项为 \\(\\sum_{x,y\\in\\sigma(A)} |x-y|^r P_x\\otimes P_y^{\\mathsf T}\\)。\n\n证明对任意 \\(\\mathcal H\\) 和所有有限实指数 \\(0<p\\le q\\)，均有\n$$\n\\mathbf C_p(\\mathcal H)\\subseteq \\mathbf C_q(\\mathcal H).\n$$",
+      "title": "量子运输代价锥的有限阶单调性（Bunth–Pitrik–Titkos–Virosztek 猜想 9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020739-330A-BunthPitrikTitkosVirosztekCostConeMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Equal orders give reflexive inclusion. An empty list yields zero. A scalar observable has zero cost for positive exponents, and every cost is zero on the zero Hilbert space. The order at infinity is defined separately by Eq. (28) and treated by Proposition 15.",
+    "correspondence": {
+      "conclusion": "The Lean subset relation is costCone p ⊆ costCone q. For every finite p-cost sum, membership on the right yields a finite q-cost sum with exactly the same algebraic tensor and therefore the same operator on the Hilbert tensor product.",
+      "correspondence": "Finite-spectrum self-adjoint operators are bounded. Transposition identifies the second bounded-operator space with operators on the continuous dual, and the algebraic tensor representation on the Hilbert tensor product is injective because product vector matrix coefficients separate finite tensors. Every finite set admits a listing. In a nonzero space, successive real scalar shifts turn a finite list into a set and preserve the spectral gaps and projections up to relabeling. In the zero space every cost is zero.",
+      "definitions": "Equation (21) gives finite sets of self-adjoint observables. Equation (27) adds finite spectrum to each member. The spectral resolution in Eq. (22) then gives the finite sum of spectral projection tensors used by costElem, with transpose on the second factor in the operator representation.",
+      "hypotheses": "The Lean space has a complex inner product and is complete. Real p and q encode finite orders, and 0 < p with p ≤ q gives positivity of both. Each list member satisfies IsSelfAdjoint and finite real spectrum, so the spectral sum applies to every generating term.",
+      "reviewer": "site-review-s-qoNqOdSdG7AmyBtxM108MnNTSbqZ396EbI7rytKuY",
+      "scope": "The target includes all positive finite real orders and all complex Hilbert spaces. The article states the conjecture for separable spaces and proves the infinite-order endpoint in Proposition 15. The consequences on p. 14 and the triangle inequalities have their own statements.",
+      "source_statement": "Section 4, p. 13, Conjecture 9 and Eq. (48) ask for inclusion from order p to order p′ on every separable Hilbert space, for 0 < p ≤ p′ ≤ ∞. The frozen manuscript takes the finite-order case and extends the space domain explicitly."
+    },
+    "dependencies": "The frozen file imports Mathlib for real spectra, continuous functional calculus, algebraic tensor products, finite sums and real powers. The correspondence with the paper’s Hilbert-tensor operators uses the spectral theorem and faithful tensor representation. These arguments concern the source interpretation of the frozen Lean definitions.",
+    "domains": "The ambient objects are complex complete inner-product spaces. The observables are bounded complex-linear self-adjoint endomorphisms with finite real spectrum. All cost families are finite, and the exponents range over the real numbers with 0 < p ≤ q.",
+    "nonvacuity": "For example, on two-dimensional complex Euclidean space the diagonal observable with eigenvalues 0 and 1 is bounded and self-adjoint with finite spectrum. Its singleton family gives nonzero cost, and p = 1, q = 2 satisfies the exponent hypotheses.",
+    "preparer": "site-publication-f2fc44efb35fa9ba3366cd638ee4904b26bade44",
+    "reviewer": "site-review-s-qoNqOdSdG7AmyBtxM108MnNTSbqZ396EbI7rytKuY",
+    "source_sha256": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f",
+    "target_digest": "dbe4ca4244cd4b93bb65e57d15739aeee75b642f78ed8cec2d375379001d02e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gergely Bunth",
+      "József Pitrik",
+      "Tamás Titkos",
+      "Dániel Virosztek"
+    ],
+    "locator": "§4, p. 13, Conjecture 9, Eq. (48), finite-order case \\(0<p\\le p^\\prime<\\infty\\).",
+    "path": "README.md",
+    "prior_credit": "Bunth, Pitrik, Titkos, and Virosztek pose Conjecture 9 and prove the infinite-order endpoint in Proposition 15. The fixed TrureTuring declaration proves the finite-order inclusion in the algebraic tensor encoding for arbitrary complex Hilbert spaces.",
+    "revision": "f2fc44efb35fa9ba3366cd638ee4904b26bade44",
+    "sha256": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f"
+  },
+  "source_digest": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f",
+  "sources": {
+    "README.md": {
+      "sha256": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped BigOperators TensorProduct Classical\n\ndef BunthCostCone.IsFiniteObservable {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (A : H →L[ℂ] H) : Prop :=\n  IsSelfAdjoint A ∧ (spectrum ℝ A).Finite\n\nnoncomputable def BunthCostCone.specProj {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (A : H →L[ℂ] H) (x : ℝ) : H →L[ℂ] H :=\n  cfc (fun t : ℝ => if t = x then (1 : ℝ) else 0) A\n\nnoncomputable def BunthCostCone.costElem {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (p : ℝ) (A : H →L[ℂ] H) :\n    (H →L[ℂ] H) ⊗[ℂ] (H →L[ℂ] H) :=\n  if h : (spectrum ℝ A).Finite then\n    ∑ x ∈ h.toFinset, ∑ y ∈ h.toFinset,\n      |x - y| ^ p • (BunthCostCone.specProj A x ⊗ₜ[ℂ] BunthCostCone.specProj A y)\n  else 0\n\nnoncomputable def BunthCostCone.costCone {H : Type*}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (p : ℝ) : Set ((H →L[ℂ] H) ⊗[ℂ] (H →L[ℂ] H)) :=\n  {C | ∃ L : List (H →L[ℂ] H), (∀ A ∈ L, BunthCostCone.IsFiniteObservable A) ∧\n    C = (L.map (BunthCostCone.costElem p)).sum}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (p q : ℝ), 0 < p → p ≤ q → BunthCostCone.costCone (H := H) p ⊆ BunthCostCone.costCone q\n",
+    "state": "preparing",
+    "target_digest": "dbe4ca4244cd4b93bb65e57d15739aeee75b642f78ed8cec2d375379001d02e6"
+  },
+  "target_id": "proposition"
+}

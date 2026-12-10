@@ -24,6 +24,30 @@
           "value": "任意有限谱的 \\(p\\) 阶代价均可精确表示为有限个 \\(q\\) 阶代价之和，其中 \\(q\\) 可取任意不小于 \\(p\\) 的有限实数。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal orders give reflexive inclusion. An empty list yields zero. A scalar observable has zero cost for positive exponents, and every cost is zero on the zero Hilbert space. The order at infinity is defined separately by Eq. (28) and treated by Proposition 15.",
+        "correspondence": {
+          "conclusion": "The Lean subset relation is costCone p ⊆ costCone q. For every finite p-cost sum, membership on the right yields a finite q-cost sum with exactly the same algebraic tensor and therefore the same operator on the Hilbert tensor product.",
+          "correspondence": "Finite-spectrum self-adjoint operators are bounded. Transposition identifies the second bounded-operator space with operators on the continuous dual, and the algebraic tensor representation on the Hilbert tensor product is injective because product vector matrix coefficients separate finite tensors. Every finite set admits a listing. In a nonzero space, successive real scalar shifts turn a finite list into a set and preserve the spectral gaps and projections up to relabeling. In the zero space every cost is zero.",
+          "definitions": "Equation (21) gives finite sets of self-adjoint observables. Equation (27) adds finite spectrum to each member. The spectral resolution in Eq. (22) then gives the finite sum of spectral projection tensors used by costElem, with transpose on the second factor in the operator representation.",
+          "hypotheses": "The Lean space has a complex inner product and is complete. Real p and q encode finite orders, and 0 < p with p ≤ q gives positivity of both. Each list member satisfies IsSelfAdjoint and finite real spectrum, so the spectral sum applies to every generating term.",
+          "reviewer": "site-review-s-qoNqOdSdG7AmyBtxM108MnNTSbqZ396EbI7rytKuY",
+          "scope": "The target includes all positive finite real orders and all complex Hilbert spaces. The article states the conjecture for separable spaces and proves the infinite-order endpoint in Proposition 15. The consequences on p. 14 and the triangle inequalities have their own statements.",
+          "source_statement": "Section 4, p. 13, Conjecture 9 and Eq. (48) ask for inclusion from order p to order p′ on every separable Hilbert space, for 0 < p ≤ p′ ≤ ∞. The frozen manuscript takes the finite-order case and extends the space domain explicitly."
+        },
+        "dependencies": "The frozen file imports Mathlib for real spectra, continuous functional calculus, algebraic tensor products, finite sums and real powers. The correspondence with the paper’s Hilbert-tensor operators uses the spectral theorem and faithful tensor representation. These arguments concern the source interpretation of the frozen Lean definitions.",
+        "domains": "The ambient objects are complex complete inner-product spaces. The observables are bounded complex-linear self-adjoint endomorphisms with finite real spectrum. All cost families are finite, and the exponents range over the real numbers with 0 < p ≤ q.",
+        "evidence": {
+          "audit_sha256": "046a7587532d90d06facfc8311d4387a1306efe42e039580c31da6414c27631f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "955efee0f865916d90d775a122934965b33cb26976ff7005bd816a88fa78a22e"
+        },
+        "nonvacuity": "For example, on two-dimensional complex Euclidean space the diagonal observable with eigenvalues 0 and 1 is bounded and self-adjoint with finite spectrum. Its singleton family gives nonzero cost, and p = 1, q = 2 satisfies the exponent hypotheses.",
+        "preparer": "site-publication-f2fc44efb35fa9ba3366cd638ee4904b26bade44",
+        "reviewer": "site-review-s-qoNqOdSdG7AmyBtxM108MnNTSbqZ396EbI7rytKuY",
+        "source_sha256": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f",
+        "target_digest": "dbe4ca4244cd4b93bb65e57d15739aeee75b642f78ed8cec2d375379001d02e6"
+      },
       "source": {
         "authors": [
           "Gergely Bunth",
@@ -37,7 +61,7 @@
         "revision": "f2fc44efb35fa9ba3366cd638ee4904b26bade44",
         "sha256": "7130f7699b8b6c798df97578a3d01c01de0c3692ea42ed082311ec4c63c43d0f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbe4ca4244cd4b93bb65e57d15739aeee75b642f78ed8cec2d375379001d02e6"
     }
   }
